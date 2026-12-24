@@ -12,7 +12,8 @@ It tests a small demo shop that lives in this repo (`demo-app/`), so everything 
 | `pages/` | Page Object Model: one class per screen, so tests read like user stories |
 | `fixtures/` | Shared test data and custom Playwright fixtures (`loggedIn`) |
 | `playwright.config.js` | Config: base URL, auto-started web server, two device projects, traces and screenshots on failure |
-| `ci-workflow/playwright.yml` | CI workflow. **Move it to `.github/workflows/playwright.yml` to switch CI on** (see [guide 7](docs/07-ci.md)) |
+| `.github/workflows/playwright.yml` | CI: runs the whole suite on every push and pull request |
+| `learning-journal/` | My earlier JavaScript lessons and progress log, kept for reference |
 | `ai/` | Generates test cases from a requirement with an LLM (review before use) |
 | `docs/` | Step-by-step learning guides, starting from zero |
 
@@ -56,7 +57,7 @@ Read these in order. Each guide explains the why, then the commands, then what y
 
 - All tests were run locally with Playwright 1.63.0 on Chromium (desktop and Pixel 7 emulation). Firefox and WebKit are not configured.
 - The AI generator's parsing and request handling are covered by an offline self-test (`npm run ai:selftest`). It has not been run against the live API in this repo's history, so treat its output as a draft.
-- The earlier JavaScript lessons that used to live in this repo are still in the git history.
+- The first CI run on GitHub has not been checked yet. Open the Actions tab to see it.
 
 ## License
 

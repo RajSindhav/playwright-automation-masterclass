@@ -10,7 +10,8 @@
 ├── tests/               The test files (*.spec.js)
 ├── ai/                  AI test-case generator and its self-test
 ├── docs/                These guides
-├── ci-workflow/         CI workflow (move to .github/workflows to activate)
+├── .github/workflows/   CI configuration (GitHub Actions)
+├── learning-journal/    My earlier JavaScript lessons
 ├── playwright.config.js Settings for Playwright
 └── package.json         Project info, dependencies and npm scripts
 ```
