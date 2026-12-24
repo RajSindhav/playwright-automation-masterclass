@@ -1,8 +1,25 @@
-# Playwright Automation Masterclass
+# Playwright AI Test Framework
 
-A working Playwright test framework (JavaScript) with UI tests, API tests, page objects, CI, and an AI helper that turns written requirements into test cases.
+[![Playwright tests](https://github.com/RajSindhav/playwright-ai-test-framework/actions/workflows/playwright.yml/badge.svg)](https://github.com/RajSindhav/playwright-ai-test-framework/actions/workflows/playwright.yml)
 
-It tests a small demo shop that lives in this repo (`demo-app/`), so everything runs offline and never depends on someone else's website.
+A complete, runnable test automation framework in JavaScript and Playwright: UI tests, API tests, page objects, CI on every push, and an AI helper that drafts test cases from written requirements.
+
+It tests a small demo shop that lives in this repo (`demo-app/`), so everything runs offline, never depends on someone else's website, and passes or fails the same way on any machine.
+
+Built by [Raj Sindhav](https://rajsindhav.github.io/RajSindhav/), a QA engineer moving into AI engineering, as a working example of how I structure test automation.
+
+## What this demonstrates
+
+For a hiring manager skimming this repo, here is what you can verify in a few minutes:
+
+- **Test design:** login, product sorting, cart and checkout covered end to end, plus negative cases (locked user, empty cart) and data-driven validation tests in `tests/`.
+- **Maintainable structure:** Page Object Model in `pages/`, shared data and a custom `loggedIn` fixture in `fixtures/`, so tests read like user stories and a UI change is fixed in one place.
+- **UI and API in one suite:** `tests/api.spec.js` checks the login and products endpoints directly with Playwright's `request` fixture, including auth failures.
+- **Cross-device coverage:** every test runs on desktop Chrome and a Pixel 7 mobile profile (50 runs in total).
+- **Debuggability:** traces on first retry, screenshots on failure, and an HTML report.
+- **Continuous integration:** the GitHub Actions workflow runs the full suite on every push and pull request and uploads the report. See the Actions tab for the run history.
+- **AI-assisted QA:** `ai/generate-test-cases.js` sends a requirement to an LLM and validates the JSON it returns before writing Markdown test cases. The parsing and validation are covered by an offline self-test. Output is a draft for a human to review, not finished tests.
+- **Documentation:** nine step-by-step guides in `docs/` that take a beginner from installing Node to reading CI logs.
 
 ## What is in it
 
@@ -57,7 +74,7 @@ Read these in order. Each guide explains the why, then the commands, then what y
 
 - All tests were run locally with Playwright 1.63.0 on Chromium (desktop and Pixel 7 emulation). Firefox and WebKit are not configured.
 - The AI generator's parsing and request handling are covered by an offline self-test (`npm run ai:selftest`). It has not been run against the live API in this repo's history, so treat its output as a draft.
-- The first CI run on GitHub has not been checked yet. Open the Actions tab to see it.
+- CI runs the same suite on GitHub Actions (Ubuntu, Chromium). The latest runs passed; the Actions tab shows the full history.
 
 ## License
 
