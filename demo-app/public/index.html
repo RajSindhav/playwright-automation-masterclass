@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QA Demo Shop</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;background:#f5f6f8;color:#1a1a1a}
+  header{background:#1f2937;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center}
+  main{max-width:720px;margin:24px auto;padding:0 16px}
+  .card{background:#fff;border-radius:8px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px #0002}
+  input,select,button{font:inherit;padding:8px;margin:4px 0}
+  input{width:100%;box-sizing:border-box}
+  button{cursor:pointer}
+  .error{color:#b91c1c;font-weight:600}
+  .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <strong>QA Demo Shop</strong>
+  <nav>
+    <button id="cart-link" hidden>Cart (<span data-test="cart-count">0</span>)</button>
+    <button id="logout" hidden>Log out</button>
+  </nav>
+</header>
+<main>
+  <section id="view-login" class="card">
+    <h1>Log in</h1>
+    <label>Username <input id="username" data-test="username"></label>
+    <label>Password <input id="password" type="password" data-test="password"></label>
+    <div id="login-error" class="error" role="alert" data-test="login-error" hidden></div>
+    <button id="login-btn" data-test="login">Log in</button>
+  </section>
+
+  <section id="view-products" hidden>
+    <h1>Products</h1>
+    <label>Sort by
+      <select id="sort" data-test="sort">
+        <option value="name-asc">Name (A to Z)</option>
+        <option value="name-desc">Name (Z to A)</option>
+        <option value="price-asc">Price (low to high)</option>
+        <option value="price-desc">Price (high to low)</option>
+      </select>
+    </label>
+    <div id="product-list"></div>
+  </section>
+
+  <section id="view-cart" class="card" hidden>
+    <h1>Your cart</h1>
+    <div id="cart-items"></div>
+    <p>Total: <strong data-test="cart-total">$0.00</strong></p>
+    <button id="continue" data-test="continue-shopping">Continue shopping</button>
+    <button id="checkout-btn" data-test="checkout">Checkout</button>
+  </section>
+
+  <section id="view-checkout" class="card" hidden>
+    <h1>Checkout</h1>
+    <label>First name <input id="first" data-test="first-name"></label>
+    <label>Last name <input id="last" data-test="last-name"></label>
+    <label>Postal code <input id="zip" data-test="postal-code"></label>
+    <div id="checkout-error" class="error" role="alert" data-test="checkout-error" hidden></div>
+    <button id="place-order" data-test="place-order">Place order</button>
+  </section>
+
+  <section id="view-done" class="card" hidden>
+    <h1 data-test="order-complete">Thank you for your order!</h1>
+    <button id="back" data-test="back-home">Back to products</button>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
