@@ -1,5 +1,5 @@
 {
-  "name": "playwright-automation-masterclass",
+  "name": "playwright-ai-test-framework",
   "version": "1.0.0",
   "description": "Playwright test automation framework: UI, API and AI-assisted test design, with CI",
   "private": true,

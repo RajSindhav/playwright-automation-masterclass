@@ -31,8 +31,8 @@ Download from https://git-scm.com and install with defaults. Check with `git --v
 ## Step 3: Get the project
 
 ```bash
-git clone https://github.com/RajSindhav/playwright-automation-masterclass.git
-cd playwright-automation-masterclass
+git clone https://github.com/RajSindhav/playwright-ai-test-framework.git
+cd playwright-ai-test-framework
 ```
 
 `clone` copies the repository to your computer. `cd` moves your terminal into that folder.

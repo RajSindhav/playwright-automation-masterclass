@@ -22,8 +22,8 @@ It tests a small demo shop that lives in this repo (`demo-app/`), so everything 
 You need [Node.js 20 or newer](https://nodejs.org) and Git.
 
 ```bash
-git clone https://github.com/RajSindhav/playwright-automation-masterclass.git
-cd playwright-automation-masterclass
+git clone https://github.com/RajSindhav/playwright-ai-test-framework.git
+cd playwright-ai-test-framework
 npm install
 npx playwright install chromium
 npm test
